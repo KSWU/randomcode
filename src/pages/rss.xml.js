@@ -1,18 +1,19 @@
 import rss from "@astrojs/rss";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../config";
 import { getCollection } from "astro:content";
+import { withBase } from "../lib/withBase";
 
-export async function get(context) {
+export async function GET(context) {
   const blog = await getCollection("blog");
   return rss({
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    site: import.meta.env.SITE,
+    site: new URL(import.meta.env.BASE_URL, context.site).toString(),
     items: blog.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
-      link: `/blog/${post.slug}/`,
+      link: withBase(`/blog/${post.slug}/`),
     })),
   });
 }

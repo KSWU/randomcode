@@ -3,6 +3,7 @@ import { type StoreSchema } from "../content/config";
 import BaseLayout from "./BaseLayout.astro";
 import dayjs from "dayjs";
 import localizedFormat from "dayjs/plugin/localizedFormat";
+import { withBase } from "../lib/withBase";
 
 export interface Props extends StoreSchema {}
 
@@ -22,14 +23,15 @@ const {
 dayjs.extend(localizedFormat);
 const displayDate = dayjs(updatedDate).format("ll");
 import { Image } from "astro:assets";
+const heroImageSrc = withBase(heroImage);
 ---
 
 <BaseLayout title={title} description={description} image={heroImage}>
   <main class="md:flex md:justify-center">
     <article class="prose prose-lg max-w-[750px] prose-img:mx-auto">
       {
-        heroImage && (
-          <Image width={750} height={422} format="webp" src={heroImage} alt={title} class="w-full mb-6" />
+        heroImageSrc && (
+          <Image width={750} height={422} format="webp" src={heroImageSrc} alt={title} class="w-full mb-6" />
         )
       }
       <div class="">

@@ -1,41 +1,54 @@
 ---
 const { title, img, desc, url, badge, tags, target = "_blank" } = Astro.props;
 import { Image } from "astro:assets";
-const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
+import { withBase } from "../lib/withBase";
+
+const imageSrc = withBase(img);
+const linkUrl = withBase(url) ?? "#";
+const tagUrl = url?.startsWith("/") ? withBase(`${url.split("/").slice(0, -1).join("/")}/tag`) : undefined;
 ---
 
 <div
-  class="rounded-lg bg-base-100 hover:shadow-xl transition ease-in-out hover:scale-[102%]"
+  class="rounded-lg border border-[#204080]/10 bg-white transition ease-in-out hover:scale-[102%] hover:shadow-[0_18px_40px_-28px_rgba(32,64,128,0.4)]"
 >
-  <a href={url} target={target}>
+  <a href={linkUrl} target={target}>
     <div class="hero-content flex-col md:flex-row">
       {
-        img && (
+        imageSrc && (
           <Image
-            src={img}
+            src={imageSrc}
             width={750}
             height={422}
             format="webp"
             alt={title}
-            class="max-w-full md:max-w-[13rem] rounded-lg"
+            class="max-w-full rounded-lg md:max-w-[13rem]"
           />
         )
       }
       <div class="grow w-full">
-        <h1 class="text-xl font-bold">
+        <h1 class="text-xl font-bold text-[#18386e]">
           {title}
-          {badge && <div class="badge badge-secondary mx-2">{badge}</div>}
-        </h1>
-        <p class="py-1 text-1xl">{desc}</p>
-        <div class="card-actions justify-end">
           {
-            tags &&
-              tags.map((tag) => (
-                <a href={`${tag_url}/${tag}`} class="badge badge-outline">
-                  {tag}
-                </a>
-              ))
+            badge && (
+              <div class="badge mx-2 border-0 bg-[linear-gradient(135deg,#18386e_0%,#204080_42%,#2d8db0_78%,#40c0c0_100%)] text-white">
+                {badge}
+              </div>
+            )
           }
+        </h1>
+        <p class="py-1 text-[1rem] leading-7 text-base-content/72">{desc}</p>
+        <div class="card-actions justify-end">
+            {
+              tags &&
+                tags.map((tag) => (
+                  <a
+                    href={tagUrl ? `${tagUrl}/${tag}` : "#"}
+                    class="badge border-[#204080]/15 bg-[#f8fbff] text-[#204080]"
+                  >
+                    {tag}
+                  </a>
+                ))
+            }
         </div>
       </div>
     </div>

@@ -1,78 +1,135 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HorizontalCard from "../components/HorizontalCard.astro";
-import { getCollection } from "astro:content";
-import createSlug from "../lib/createSlug"
-
-const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-const last_posts = posts.slice(0, 3);
+import { withBase } from "../lib/withBase";
+import { contactLink } from "../lib/navigation";
 ---
 
 <BaseLayout sideBarActiveItemID="home">
-  <div class="pb-12 mt-5">
-    <div class="text-xl py-1">Hey there 👋</div>
-    <div class="text-5xl font-bold">I'm Manuel Ernesto</div>
-    <div class="text-3xl py-3 font-bold">Software Engineer and Entrepreneur</div>
-    <div class="py-2">
-      <text class="text-lg">
-        This is <b>Astrofy</b> a free and open-source template for your Personal Portfolio Website built with Astro and TailwindCSS.
-        Create in minutes a website with Blog, CV, Project Section, Store and RSS Feed. I hope you find
-        it useful!
-      </text>
-    </div>
-    <div class="mt-8">
-      <a class="btn" href="https://twitter.com/manuelernestog" target="_blank"> Let's connect!</a>
-      <a href="https://github.com/manuelernestog/astrofy" target="_blank" class="btn btn-outline ml-5">
-        Get This template
-      </a>
-    </div>
-  </div>
+  <section class="relative left-1/2 right-1/2 -mt-8 mb-16 flex min-h-[64vh] w-screen -translate-x-1/2 items-center overflow-hidden bg-[radial-gradient(circle_at_18%_18%,rgba(255,255,255,0.95),transparent_20%),radial-gradient(circle_at_85%_22%,rgba(64,192,192,0.18),transparent_24%),linear-gradient(135deg,#f7fbff_0%,#eef5ff_38%,#f5fcff_68%,#f1fffd_100%)] py-20 md:-mt-10 md:py-24">
+    <div class="absolute left-[-4rem] top-[-3rem] h-40 w-40 rounded-full bg-white/80 blur-3xl"></div>
+    <div class="absolute bottom-[-5rem] right-[-4rem] h-64 w-64 rounded-full bg-[#40c0c0]/18 blur-3xl"></div>
+    <div class="relative mx-auto w-full max-w-[1200px] px-4 md:px-6 lg:px-8">
+      <div class="w-full max-w-4xl text-left">
+        <p class="text-xs font-semibold uppercase tracking-[0.38em] text-[#204080]/55">
+          Custom Build · Systems · Automation
+        </p>
 
-  <div>
-    <div class="text-3xl w-full font-bold mb-2">My last projects {"</>"}</div>
+        <h1 class="mt-6 max-w-3xl bg-[linear-gradient(135deg,#18386e_0%,#204080_42%,#2d8db0_78%,#40c0c0_100%)] bg-clip-text text-3xl font-black leading-[1.35] text-transparent md:text-5xl">
+          專注於客製化開發、系統建置與效能優化的軟體工作室
+        </h1>
+
+        <div class="mt-8 flex flex-wrap gap-3 text-sm font-medium md:text-base">
+          <span class="rounded-full border border-[#204080]/10 bg-white/85 px-4 py-2 text-[#18386e] shadow-sm">
+            客製化網站
+          </span>
+          <span class="rounded-full border border-[#204080]/10 bg-white/85 px-4 py-2 text-[#18386e] shadow-sm">
+            系統開發
+          </span>
+          <span class="rounded-full border border-[#204080]/10 bg-white/85 px-4 py-2 text-[#18386e] shadow-sm">
+            API 串接與自動化
+          </span>
+          <span class="rounded-full border border-[#204080]/10 bg-white/85 px-4 py-2 text-[#18386e] shadow-sm">
+            架構與效能優化
+          </span>
+        </div>
+
+        <div class="mt-8 max-w-2xl space-y-4 text-base leading-8 text-base-content/72 md:text-lg">
+          <p>
+            目前正積極累積作品集，除了提供更友善的報價，更以認真溝通、細心實作的方式完成每一個專案。
+          </p>
+        </div>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a
+            class="inline-flex items-center gap-2 rounded-xl border border-[#204080]/18 bg-[#204080] px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-300 hover:border-[#17386c]/30 hover:bg-[#17386c] hover:text-white hover:shadow-md md:text-base"
+            href={contactLink.href}
+          >
+            馬上諮詢
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+          <a
+            href={withBase("/projects")}
+            class="inline-flex items-center rounded-xl border border-[#204080]/15 bg-white/80 px-5 py-3 text-sm font-semibold text-[#18386e] shadow-sm backdrop-blur-sm transition duration-300 hover:border-[#204080]/24 hover:bg-white hover:text-[#17386c] md:text-base"
+          >
+            作品集
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mb-5 mt-10">
+    <div class="text-3xl font-black tracking-tight text-[#18386e] md:text-4xl">
+      作品精選
+      <span class="ml-2 bg-[linear-gradient(135deg,#18386e_0%,#204080_42%,#2d8db0_78%,#40c0c0_100%)] bg-clip-text text-transparent">
+        {"</>"}
+      </span>
+    </div>
   </div>
 
   <HorizontalCard
-    title="Demo Project 1"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-    badge="NEW"
+    title="PeekX 客製化網頁"
+    img="/projects/peekx/cover.png"
+    desc="為 PeekX 打造客製化網站，整合會員登入、訂閱方案、金流流程與後台管理，並兼顧 RWD 體驗與 SEO 架構。"
+    url="/projects/peekx"
+    target="_self"
+    badge="客製化"
   />
   <div class="divider my-0"></div>
   <HorizontalCard
-    title="Demo Project 2"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
+    title="Game Plug-in"
+    img="/projects/game-plug-in/cover.png"
+    desc="以影像處理、OCR 與即時流程控制建置螢幕自動化方案，協助客戶將高競爭稀有事件的搶奪成功率由約 10% 提升至 98%。"
+    url="/projects/game-plug-in"
+    target="_self"
+    badge="螢幕自動化"
   />
   <div class="divider my-0"></div>
   <HorizontalCard
-    title="Demo Project 3"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-    badge="FOSS"
+    title="直播爆點自動偵測演算法"
+    img="/projects/livestream-highlight-detection/cover.png"
+    desc="以聊天室訊號為核心的數學模型爆點偵測方案，不依賴 AI 或機器學習，能在 30 秒內完成任意長度直播影片的高互動時刻定位。"
+    url="/projects/livestream-highlight-detection"
+    target="_self"
+    badge="演算法專案"
   />
 
-  <div>
-    <div class="text-3xl w-full font-bold mb-5 mt-10">Latest from blog</div>
+  <div class="mt-6 flex justify-center">
+    <a
+      href={withBase("/projects")}
+      class="inline-flex items-center gap-2 rounded-xl border border-[#204080]/12 bg-[#f8fbff] px-5 py-3 text-sm font-semibold text-[#204080] shadow-sm transition duration-300 hover:border-[#204080]/24 hover:bg-[#eef5ff] hover:text-[#18386e] md:text-base"
+    >
+      查看完整作品集
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
+      </svg>
+    </a>
   </div>
-
-  {
-    last_posts.map((post) => (
-      <>
-        <HorizontalCard
-          title={post.data.title}
-          img={post.data.heroImage}
-          desc={post.data.description}
-          url={"/blog/" + createSlug(post.data.title, post.slug)}
-          target="_self"
-          badge={post.data.badge}
-        />
-        <div class="divider my-0" />
-      </>
-    ))
-  }
 </BaseLayout>

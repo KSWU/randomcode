@@ -1,17 +1,98 @@
-<div
-  class="sticky lg:hidden top-0 z-30 flex h-16 w-full justify-center bg-opacity-90 backdrop-blur transition-all duration-100 bg-base-100 text-base-content shadow-sm"
->
-  <div class="navbar">
-    <div class="navbar-start">
-      <label for="my-drawer" class="btn btn-square btn-ghost">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-5 h-5 stroke-current"
-          ><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+---
+import { contactLink, mainNavItems } from "../lib/navigation";
+import { withBase } from "../lib/withBase";
+
+const { sideBarActiveItemID } = Astro.props;
+const homeHref = withBase("/");
+const logoSrc = withBase("/logoLeft.png");
+const contactIsExternal = /^(?:[a-z][a-z\d+\-.]*:)?\/\//i.test(contactLink.href) || contactLink.href.startsWith("mailto:");
+---
+
+<header class="sticky top-0 z-50 border-b border-[#204080]/10 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-4 py-3 md:px-6 lg:px-8">
+    <a href={homeHref} class="flex items-center">
+      <img src={logoSrc} alt="RandomCode" class="h-9 w-auto md:h-10" />
+    </a>
+
+    <nav class="hidden items-center gap-2 lg:flex">
+      {
+        mainNavItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              sideBarActiveItemID === item.id
+                ? "bg-[#204080] text-white shadow-sm"
+                : "text-[#17386c]/76 hover:bg-white/80 hover:text-[#17386c]",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={contactLink.href}
+        target={contactIsExternal ? "_blank" : undefined}
+        referrerpolicy={contactIsExternal ? "no-referrer-when-downgrade" : undefined}
+        class:list={[
+          "ml-2 inline-flex items-center rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+          sideBarActiveItemID === "contact"
+            ? "border-[#204080]/18 bg-[#204080] text-white shadow-sm"
+            : "border-[#204080]/15 bg-white/78 text-[#17386c] hover:bg-white",
+        ]}
+      >
+        {contactLink.label}
+      </a>
+    </nav>
+
+    <div class="dropdown dropdown-end lg:hidden">
+      <div
+        tabindex="0"
+        role="button"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-[#204080]/15 bg-white/78 text-[#17386c] shadow-sm transition hover:bg-white"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="h-5 w-5 stroke-current">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"></path>
         </svg>
-      </label>
+      </div>
+      <div
+        tabindex="0"
+        class="dropdown-content z-[1] mt-3 w-72 rounded-[1.5rem] border border-[#204080]/10 bg-[linear-gradient(135deg,rgba(247,251,255,0.98),rgba(238,245,255,0.98),rgba(241,255,253,0.98))] p-3 shadow-xl"
+      >
+        <div class="mb-3 rounded-2xl bg-white/78 px-4 py-4">
+          <img src={logoSrc} alt="RandomCode" class="h-8 w-auto" />
+        </div>
+        <ul class="menu gap-1">
+          {
+            mainNavItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={[
+                    "rounded-xl text-base text-[#17386c]",
+                    sideBarActiveItemID === item.id ? "bg-[#204080] font-semibold text-white" : "hover:bg-white/80",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={contactLink.href}
+          target={contactIsExternal ? "_blank" : undefined}
+          referrerpolicy={contactIsExternal ? "no-referrer-when-downgrade" : undefined}
+          class:list={[
+            "mt-3 inline-flex w-full items-center justify-center rounded-full border px-4 py-3 text-sm font-medium transition-colors",
+            sideBarActiveItemID === "contact"
+              ? "border-[#204080]/18 bg-[#204080] text-white shadow-sm"
+              : "border-[#204080]/15 bg-white/78 text-[#17386c] hover:bg-white",
+          ]}
+        >
+          {contactLink.label}
+        </a>
+      </div>
     </div>
-    <div class="navbar-center">
-      <a class="btn btn-ghost normal-case text-xl" href="/">Manuel Ernesto ⚡️</a>
-    </div>
-    <div class="navbar-end"></div>
   </div>
-</div>
+</header>

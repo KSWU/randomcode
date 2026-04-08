@@ -1,15 +1,105 @@
 ---
+import { contactLink, mainNavItems } from "../lib/navigation";
+import { withBase } from "../lib/withBase";
+
 const today = new Date();
+const logoSrc = withBase("/rclogo.png");
+const contactPageUrl = withBase("/contact");
 ---
 
-<footer class="footer footer-center block mb-5 pt-10">
-  <div class="pb-2">
-    &copy; {today.getFullYear()} Manuel Ernesto
+<footer class="mt-20 bg-[linear-gradient(135deg,#1c3562_0%,#204080_50%,#1e4872_100%)] text-white">
+  <!-- 上半部：主要內容 -->
+  <div class="mx-auto grid w-full max-w-[1200px] gap-10 px-6 pb-10 pt-14 md:px-8 lg:grid-cols-[1.2fr_1fr_auto] lg:gap-16">
+
+    <!-- 品牌區 -->
+    <div>
+      <div class="flex items-center gap-3">
+        <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 shadow-sm">
+          <img src={logoSrc} alt="RandomCode logo" class="h-8 w-8 object-contain" />
+        </div>
+        <div>
+          <div class="text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-[#a0c4e8]">RandomCode</div>
+          <div class="text-lg font-black text-white">隨機馬工作室</div>
+        </div>
+      </div>
+      <p class="mt-5 max-w-md text-sm leading-7 text-[#b0cce8]/75">
+        專注於客製化開發、系統建置與效能優化，協助把想法整理成真正能上線、能維護、也能持續擴充的網站與系統。
+      </p>
+      <!-- 導覽連結 -->
+      <div class="mt-6 flex flex-wrap gap-3">
+        {
+          mainNavItems.map((item) => (
+            <a href={item.href} class="rounded-full border border-white/12 bg-white/8 px-4 py-2 text-sm font-medium text-white/80 transition hover:border-white/25 hover:bg-white/15 hover:text-white">
+              {item.label}
+            </a>
+          ))
+        }
+        <a
+          href={contactLink.href}
+          class="rounded-full border border-[#40c0c0]/35 bg-[#40c0c0]/12 px-4 py-2 text-sm font-medium text-[#5edede] transition hover:border-[#40c0c0]/55 hover:bg-[#40c0c0]/22"
+        >
+          {contactLink.label}
+        </a>
+      </div>
+    </div>
+
+    <!-- 聯絡資訊 -->
+    <div>
+      <h3 class="text-xs font-semibold uppercase tracking-[0.3em] text-[#7daed4]">聯絡方式</h3>
+      <ul class="mt-5 space-y-4">
+        <li>
+          <div class="text-[0.7rem] font-semibold uppercase tracking-widest text-[#7daed4]/70">Email</div>
+          <a href="mailto:pattyzx329329@gmail.com" class="mt-1 block text-sm font-medium text-white/85 transition hover:text-[#5edede]">
+            pattyzx329329@gmail.com
+          </a>
+        </li>
+        <li>
+          <div class="text-[0.7rem] font-semibold uppercase tracking-widest text-[#7daed4]/70">Line ID</div>
+          <span class="mt-1 block text-sm font-medium text-white/85">@265dzunm</span>
+        </li>
+        <li>
+          <div class="text-[0.7rem] font-semibold uppercase tracking-widest text-[#7daed4]/70">聯繫時間</div>
+          <span class="mt-1 block text-sm font-medium text-white/85">隨時都歡迎聯繫</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 服務項目 -->
+    <div>
+      <h3 class="text-xs font-semibold uppercase tracking-[0.3em] text-[#7daed4]">服務項目</h3>
+      <ul class="mt-5 space-y-3 text-sm text-white/65">
+        <li class="flex items-center gap-2">
+          <span class="inline-block h-1 w-1 rounded-full bg-[#40c0c0]"></span>
+          客製化網站開發
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="inline-block h-1 w-1 rounded-full bg-[#40c0c0]"></span>
+          系統建置與整合
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="inline-block h-1 w-1 rounded-full bg-[#40c0c0]"></span>
+          效能優化
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="inline-block h-1 w-1 rounded-full bg-[#40c0c0]"></span>
+          自動化流程
+        </li>
+      </ul>
+    </div>
   </div>
-  <div class="inline opacity-75">
-    Developed by <a href="https://manuelernestog.github.io" target="_blank" class="font-bold">Manuel Ernesto</a> using
-    <!-- Thanks for using this template. You can keep this line to support my work :) -->
-    <a href="https://astrofy-template.netlify.app/" target="_blank" class="font-bold">Astrofy Template ⚡️</a>
+
+  <!-- 分隔線 + 底部 -->
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex w-full max-w-[1200px] flex-col gap-3 px-6 py-5 md:flex-row md:items-center md:justify-between md:px-8">
+      <div class="text-sm text-[#7daed4]/60">&copy; {today.getFullYear()} RandomCode 隨機馬工作室</div>
+      <div class="flex items-center gap-4">
+        <a href="mailto:pattyzx329329@gmail.com" class="text-[#7daed4]/50 transition hover:text-[#5edede]" aria-label="Email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+        <a href={contactPageUrl} class="text-[#7daed4]/50 transition hover:text-[#5edede]" aria-label="Contact">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </a>
+      </div>
+    </div>
   </div>
 </footer>
-<style></style>

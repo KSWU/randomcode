@@ -3,49 +3,36 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import HorizontalCard from "../components/HorizontalCard.astro";
 ---
 
-<BaseLayout title = "Projects" sideBarActiveItemID="projects">
+<BaseLayout title="作品集" sideBarActiveItemID="projects">
   <div>
-    <div class="text-3xl w-full font-bold mb-5">Projects Header</div>
+    <div class="text-3xl w-full font-bold mb-5">作品集</div>
   </div>
 
   <HorizontalCard
-    title="Demo Project 1"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-    badge="NEW"
+    title="PeekX 客製化網頁"
+    img="/projects/peekx/cover.png"
+    desc="為 PeekX 打造客製化網站，整合會員登入、訂閱方案、金流流程與後台管理，並兼顧 RWD 體驗與 SEO 架構。"
+    url="/projects/peekx"
+    target="_self"
+    badge="客製化"
   />
   <div class="divider my-0"></div>
   <HorizontalCard
-    title="Demo Project 2"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
+    title="Game Plug-in"
+    img="/projects/game-plug-in/cover.png"
+    desc="以影像處理、OCR 與即時流程控制建置螢幕自動化方案，協助客戶將高競爭稀有事件的搶奪成功率由約 10% 提升至 98%，並將原本需長時間人工盯場的流程轉為可穩定執行的無人值守系統。"
+    url="/projects/game-plug-in"
+    target="_self"
+    badge="螢幕自動化"
   />
+  <div class="divider my-0"></div>
 
-  <div>
-    <div class="text-3xl w-full font-bold mb-5 mt-10">Projects Header</div>
-  </div>
-
   <HorizontalCard
-    title="Demo Project 3"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-    badge="FOSS"
-  />
-  <div class="divider my-0"></div>
-  <HorizontalCard
-    title="Demo Project 4"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-  />
-  <div class="divider my-0"></div>
-  <HorizontalCard
-    title="Demo Project 5"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
+    title="直播爆點自動偵測演算法"
+    img="/projects/livestream-highlight-detection/cover.png"
+    desc="以聊天室訊號為核心的數學模型爆點偵測方案，不依賴 AI 或機器學習，能在 30 秒內完成任意長度直播影片的高互動時刻定位。"
+    url="/projects/livestream-highlight-detection"
+    target="_self"
+    badge="演算法專案"
   />
 </BaseLayout>

@@ -1,10 +1,15 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
-import sitemap from '@astrojs/sitemap';
 import tailwind from "@astrojs/tailwind";
+
+const githubOwner = "KSWU";
+const githubRepo = "randomcode";
+const customSite = process.env.SITE_URL;
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://astrofy-template.netlify.app',
-  integrations: [mdx(), sitemap(), tailwind()]
+  output: "static",
+  site: customSite ?? `https://${githubOwner}.github.io`,
+  base: customSite ? undefined : `/${githubRepo}`,
+  integrations: [mdx(), tailwind()]
 });

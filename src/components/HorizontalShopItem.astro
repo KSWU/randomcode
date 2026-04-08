@@ -13,18 +13,22 @@ const {
   custom_link_label = "",
 } = Astro.props;
 import { Image } from "astro:assets";
+import { withBase } from "../lib/withBase";
+
+const imageSrc = withBase(img);
+const linkUrl = withBase(url) ?? "#";
 ---
 
 <div class="rounded-lg bg-base-100 hover:shadow-xl transition ease-in-out hover:scale-[102%]">
-  <a href={url}>
+  <a href={linkUrl}>
     <div class="hero-content flex-col md:flex-row">
       {
-        img && (
+        imageSrc && (
           <Image
             width={750}
             height={422}
             format="webp"
-            src={img}
+            src={imageSrc}
             alt={title}
             class="max-w-full md:max-w-[13rem] rounded-lg"
           />

@@ -1,0 +1,215 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { withBase } from "../../lib/withBase";
+
+const displayTitle = "直播爆點自動偵測演算法";
+const englishSubtitle = "Math-Driven Peak Detection for Live Chat Signals";
+const oneLineIntro =
+  "為直播剪輯場景設計數學模型驅動的爆點偵測演算法，完全不依賴 AI 或機器學習，任意長度直播影片皆可於 30 秒內自動定位高互動時刻。";
+
+const serviceItems = [
+  "剪輯流程痛點分析與演算法需求規劃",
+  "聊天資料前處理與時間序列轉換方案設計",
+  "抗雜訊正規化模型設計",
+  "多尺度特徵萃取與爆點偵測演算法開發",
+  "自適應閾值與評分排序機制設計",
+  "邊界情境與異常訊號容錯處理",
+  "RESTful API 服務封裝與部署",
+  "自動化測試與演算法正確性驗證",
+  "後續參數調校與功能擴充",
+];
+
+const advantages = [
+  {
+    lead: "30 秒內完成全片分析",
+    desc: "任意長度直播影片都能快速完成爆點偵測，大幅縮短剪輯前置作業時間。",
+  },
+  {
+    lead: "零 AI 依賴",
+    desc: "不需要訓練資料、標註流程或模型維護成本，導入與維運都更單純。",
+  },
+  {
+    lead: "零 GPU 需求",
+    desc: "採用純數值運算即可部署，成本更低，也更容易上線到既有服務環境。",
+  },
+  {
+    lead: "穩健抗干擾",
+    desc: "面對刷屏、異常聊天行為或雜訊訊號時，仍能維持穩定偵測表現。",
+  },
+  {
+    lead: "自適應設計",
+    desc: "不必針對不同頻道或影片類型頻繁人工調參，降低導入門檻。",
+  },
+  {
+    lead: "兼顧瞬間與持續高潮",
+    desc: "同時捕捉短時間爆發與較長時間的高互動區段，不漏掉不同型態事件。",
+  },
+  {
+    lead: "附帶評分排序",
+    desc: "剪輯師可以依事件重要性快速決定優先處理順序，提高工作效率。",
+  },
+  {
+    lead: "參數化架構",
+    desc: "可依客戶場景靈活調整偵測靈敏度，方便後續擴充與客製化。",
+  },
+];
+
+const techStack = [
+  { name: "Python", desc: "核心演算法與資料處理流程開發。" },
+  { name: "數學模型", desc: "負責訊號處理、穩健統計與多尺度分析。" },
+  { name: "FastAPI", desc: "將演算法封裝成可整合的 API 服務。" },
+  { name: "Pytest", desc: "建立自動化測試，驗證演算法正確性與穩定性。" },
+];
+
+const projectsPageUrl = withBase("/projects");
+const youtubeEmbedUrl = "https://www.youtube.com/embed/RxhOKYnfrDY?rel=0";
+
+const heroTagClass =
+  "inline-flex items-center rounded-full border border-[#204080]/10 bg-white/85 px-4 py-2 text-sm font-semibold text-[#18386e] shadow-sm";
+const secondaryTagClass =
+  "inline-flex items-center rounded-full border border-[#204080]/10 bg-[#f8fbff] px-4 py-2 text-sm font-medium text-[#204080]";
+const secondaryButtonClass =
+  "inline-flex items-center gap-2 rounded-xl border border-[#204080]/15 bg-white/80 px-5 py-3 text-sm font-semibold text-[#18386e] shadow-sm backdrop-blur-sm transition duration-300 hover:border-[#204080]/24 hover:bg-white hover:text-[#17386c] md:text-base";
+---
+
+<BaseLayout
+  title={displayTitle}
+  description={oneLineIntro}
+  sideBarActiveItemID="projects"
+>
+  <section class="space-y-8">
+    <div class="rounded-[2rem] border border-[#204080]/10 bg-[radial-gradient(circle_at_18%_18%,rgba(255,255,255,0.95),transparent_20%),radial-gradient(circle_at_88%_20%,rgba(64,192,192,0.12),transparent_24%),linear-gradient(135deg,#f7fbff_0%,#eef5ff_38%,#f5fcff_68%,#f1fffd_100%)] p-8 shadow-[0_24px_55px_-42px_rgba(32,64,128,0.35)]">
+      <div class="flex flex-wrap gap-3">
+        <span class={heroTagClass}>演算法專案</span>
+        <span class={secondaryTagClass}>零 AI 依賴</span>
+        <span class={secondaryTagClass}>FastAPI</span>
+        <span class={secondaryTagClass}>30 秒內分析</span>
+      </div>
+      <h1 class="mt-5 bg-[linear-gradient(135deg,#18386e_0%,#204080_42%,#2d8db0_78%,#40c0c0_100%)] bg-clip-text text-4xl font-black leading-tight text-transparent md:text-5xl">
+        {displayTitle}
+      </h1>
+      <p class="mt-4 text-sm font-semibold uppercase tracking-[0.22em] text-[#204080]/60">
+        {englishSubtitle}
+      </p>
+      <p class="mt-6 max-w-3xl text-base leading-8 text-[#18386e]/78 md:text-lg">
+        {oneLineIntro}
+      </p>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a href={projectsPageUrl} class={secondaryButtonClass}>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+          返回作品集
+        </a>
+      </div>
+    </div>
+
+    <div class="grid gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+      <div class="flex flex-col gap-6">
+        <section class="overflow-hidden rounded-[2rem] border border-[#204080]/10 bg-white shadow-[0_20px_50px_-40px_rgba(32,64,128,0.35)]">
+          <div class="flex items-center gap-2 border-b border-[#204080]/10 bg-[linear-gradient(135deg,#fbfdff_0%,#f3f8ff_52%,#f3fcff_100%)] px-5 py-4">
+            <span class="h-3 w-3 rounded-full bg-[#d7e4ff]"></span>
+            <span class="h-3 w-3 rounded-full bg-[#9fcfff]"></span>
+            <span class="h-3 w-3 rounded-full bg-[#62cfd0]"></span>
+            <span class="ml-3 text-sm font-medium text-[#204080]/70">專案展示</span>
+          </div>
+          <div class="space-y-4 bg-[linear-gradient(180deg,#f8fbff_0%,#f2f8ff_100%)] p-4">
+            <div class="overflow-hidden rounded-[1.5rem] border border-[#204080]/10 bg-[#f4f8ff]">
+              <div class="aspect-video">
+                <iframe
+                  class="h-full w-full"
+                  src={youtubeEmbedUrl}
+                  title="Livestream Highlight Detection Demo"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="rounded-[2rem] border border-[#204080]/10 bg-white p-6 shadow-[0_20px_50px_-40px_rgba(32,64,128,0.3)]">
+        <h2 class="text-2xl font-bold text-[#18386e]">服務項目</h2>
+        <div class="mt-6 grid gap-3">
+          {
+            serviceItems.map((item) => (
+              <div class="rounded-2xl border border-[#204080]/10 bg-[linear-gradient(135deg,#ffffff_0%,#f6faff_100%)] px-4 py-3 text-[#18386e]/82">
+                {item}
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+
+    <section class="rounded-[2rem] border border-[#204080]/10 bg-white p-6 shadow-[0_20px_50px_-40px_rgba(32,64,128,0.3)]">
+      <h2 class="text-2xl font-bold text-[#18386e]">專案優勢</h2>
+      <div class="mt-6 grid gap-3 md:grid-cols-2">
+        {
+          advantages.map((item) => (
+            <div class="rounded-2xl border border-[#204080]/10 bg-[linear-gradient(135deg,#ffffff_0%,#f6faff_100%)] px-4 py-3 text-[#18386e]/82">
+              <p class="leading-7">
+                <strong class="font-bold text-[#18386e]">{item.lead}</strong>
+                {" "}
+                {item.desc}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="rounded-[2rem] border border-[#204080]/10 bg-white p-6 shadow-[0_20px_50px_-40px_rgba(32,64,128,0.3)]">
+      <h2 class="text-2xl font-bold text-[#18386e]">技術組合</h2>
+      <p class="mt-4 max-w-3xl leading-8 text-[#18386e]/78">
+        實作重點放在穩定、可重複驗證與容易部署的工程方式，讓演算法不只可 demo，也能直接整合進實際剪輯流程。
+      </p>
+      <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {
+          techStack.map((item) => (
+            <div class="rounded-[1.5rem] border border-[#204080]/10 bg-[linear-gradient(135deg,#ffffff_0%,#f5f9ff_100%)] p-5">
+              <h3 class="text-lg font-bold text-[#18386e]">{item.name}</h3>
+              <p class="mt-2 leading-7 text-[#18386e]/76">{item.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <div class="flex justify-center pt-2">
+      <a href={projectsPageUrl} class={secondaryButtonClass}>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M19 12H5" />
+          <path d="m12 19-7-7 7-7" />
+        </svg>
+        返回作品集
+      </a>
+    </div>
+  </section>
+</BaseLayout>
